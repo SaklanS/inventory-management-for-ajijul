@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Inventory Management System</title>
+    <link rel="stylesheet" href="css/modern.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <span>📦</span>
+                    <div>IMS</div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><span>🏠</span> <span>Dashboard</span></a></li>
+                <li><a href="products.html"><span>📦</span> <span>Products</span></a></li>
+                <li><a href="categories.html"><span>📂</span> <span>Categories</span></a></li>
+                <li><a href="sales.html"><span>💰</span> <span>Sales</span></a></li>
+                <li><a href="reports.html" class="active"><span>📊</span> <span>Reports</span></a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="userInitial">A</div>
+                    <div class="user-info">
+                        <h4 id="usernameSidebar">Admin</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <button class="btn-logout-sidebar" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <div class="topbar-title">
+                    <h2>Reports & Analytics</h2>
+                    <p>View inventory and sales reports</p>
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- Report Cards -->
+                <h2 style="font-size: 20px; font-weight: 700; margin: 0 0 20px; color: var(--dark);">Available Reports</h2>
+                <div class="features-grid">
+                    <div class="feature-card" onclick="alert('Low stock report feature being developed')">
+                        <span class="icon">⚠️</span>
+                        <h3>Low Stock Alert</h3>
+                        <p>Products below stock threshold</p>
+                    </div>
+
+                    <div class="feature-card" onclick="alert('Sales report feature being developed')">
+                        <span class="icon">📈</span>
+                        <h3>Sales Report</h3>
+                        <p>Daily and monthly sales analysis</p>
+                    </div>
+
+                    <div class="feature-card" onclick="alert('Inventory report feature being developed')">
+                        <span class="icon">📦</span>
+                        <h3>Inventory Report</h3>
+                        <p>Complete inventory status overview</p>
+                    </div>
+
+                    <div class="feature-card" onclick="alert('Revenue report feature being developed')">
+                        <span class="icon">💵</span>
+                        <h3>Revenue Analysis</h3>
+                        <p>Revenue trends and forecasting</p>
+                    </div>
+                </div>
+
+                <!-- Low Stock Products Table -->
+                <h2 style="font-size: 20px; font-weight: 700; margin: 40px 0 20px; color: var(--dark);">Low Stock Alert</h2>
+                <div class="table-wrapper">
+                    <div class="table-header">
+                        <h3>Products Below Minimum Threshold</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Current Stock</th>
+                                <th>Min Threshold</th>
+                                <th>Difference</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="5" class="text-center" style="padding: 40px;">
+                                    <p style="color: var(--gray);">
+                                        <span style="font-size: 24px; margin-bottom: 10px; display: block;">✓</span>
+                                        All products have sufficient stock
+                                    </p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Daily Sales Summary -->
+                <h2 style="font-size: 20px; font-weight: 700; margin: 40px 0 20px; color: var(--dark);">Daily Sales Summary</h2>
+                <div class="table-wrapper">
+                    <div class="table-header">
+                        <h3>Today's Sales Activity</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Total Transactions</th>
+                                <th>Products Sold</th>
+                                <th>Total Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="4" class="text-center" style="padding: 40px;">
+                                    <p style="color: var(--gray);">No sales data available yet</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Inventory Summary -->
+                <h2 style="font-size: 20px; font-weight: 700; margin: 40px 0 20px; color: var(--dark);">Inventory Summary by Category</h2>
+                <div class="table-wrapper">
+                    <div class="table-header">
+                        <h3>Category Breakdown</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Total Items</th>
+                                <th>Total Quantity</th>
+                                <th>Inventory Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Electronics</strong></td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>$0.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Clothing</strong></td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>$0.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Food & Beverages</strong></td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>$0.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Health & Beauty</strong></td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>$0.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Home & Garden</strong></td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>$0.00</td>
+                            </tr>
+                            <tr style="background: var(--light); font-weight: 700;">
+                                <td>TOTAL</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>$0.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

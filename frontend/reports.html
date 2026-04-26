@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Inventory Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1>📊 Reports</h1>
+        <div class="user-info">
+            <p id="userDisplay">Welcome!</p>
+            <a href="dashboard.html" class="btn">← Back</a>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-content">
+            <h2>Available Reports</h2>
+            
+            <div class="menu">
+                <div class="menu-item" onclick="alert('Low stock report feature coming soon')">
+                    <div class="icon">⚠️</div>
+                    <h3>Low Stock Report</h3>
+                    <p>Products below threshold</p>
+                </div>
+                <div class="menu-item" onclick="alert('Sales report feature coming soon')">
+                    <div class="icon">📈</div>
+                    <h3>Sales Report</h3>
+                    <p>Daily/Monthly sales</p>
+                </div>
+                <div class="menu-item" onclick="alert('Inventory report feature coming soon')">
+                    <div class="icon">📦</div>
+                    <h3>Inventory Report</h3>
+                    <p>Complete inventory status</p>
+                </div>
+                <div class="menu-item" onclick="alert('Revenue report feature coming soon')">
+                    <div class="icon">💵</div>
+                    <h3>Revenue Report</h3>
+                    <p>Revenue analysis</p>
+                </div>
+            </div>
+
+            <h2>Low Stock Products</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Current Stock</th>
+                        <th>Min Threshold</th>
+                        <th>Difference</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: #999;">No low stock items</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        if (!sessionStorage.getItem('username')) {
+            window.location.href = 'index.html';
+        }
+        
+        document.getElementById('userDisplay').textContent = 'Welcome, ' + sessionStorage.getItem('username') + '!';
+    </script>
+</body>
+</html>

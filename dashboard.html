@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Inventory Management System</title>
+    <link rel="stylesheet" href="css/modern.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <span>📦</span>
+                    <div>IMS</div>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="active"><span>🏠</span> <span>Dashboard</span></a></li>
+                <li><a href="products.html"><span>📦</span> <span>Products</span></a></li>
+                <li><a href="categories.html"><span>📂</span> <span>Categories</span></a></li>
+                <li><a href="sales.html"><span>💰</span> <span>Sales</span></a></li>
+                <li><a href="reports.html"><span>📊</span> <span>Reports</span></a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="userInitial">A</div>
+                    <div class="user-info">
+                        <h4 id="usernameSidebar">Admin</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <button class="btn-logout-sidebar" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="topbar">
+                <div class="topbar-title">
+                    <h2>Dashboard</h2>
+                    <p>Welcome back! Here's your inventory overview.</p>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn btn-primary" onclick="document.location='products.html'">+ New Product</button>
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- Stats Section -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">Total Products</div>
+                            <span class="stat-icon">📦</span>
+                        </div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-change">All active products</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">Low Stock Items</div>
+                            <span class="stat-icon">⚠️</span>
+                        </div>
+                        <div class="stat-value">0</div>
+                        <div class="stat-change">Require attention</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">Sales Today</div>
+                            <span class="stat-icon">💰</span>
+                        </div>
+                        <div class="stat-value">$0</div>
+                        <div class="stat-change">Total revenue</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-title">Categories</div>
+                            <span class="stat-icon">📂</span>
+                        </div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-change">Active categories</div>
+                    </div>
+                </div>
+
+                <!-- Features Section -->
+                <h2 style="font-size: 20px; font-weight: 700; margin: 40px 0 20px; color: var(--dark);">Quick Access</h2>
+                <div class="features-grid">
+                    <a href="products.html" class="feature-card">
+                        <span class="icon">📦</span>
+                        <h3>Product Management</h3>
+                        <p>Add, update, and delete products</p>
+                    </a>
+
+                    <a href="categories.html" class="feature-card">
+                        <span class="icon">📂</span>
+                        <h3>Categories</h3>
+                        <p>Organize products by category</p>
+                    </a>
+
+                    <a href="sales.html" class="feature-card">
+                        <span class="icon">💰</span>
+                        <h3>Sales Management</h3>
+                        <p>Record and track transactions</p>
+                    </a>
+
+                    <a href="reports.html" class="feature-card">
+                        <span class="icon">📊</span>
+                        <h3>Reports & Analytics</h3>
+                        <p>View inventory and sales reports</p>
+                    </a>
+                </div>
+
+                <!-- Recent Activity -->
+                <h2 style="font-size: 20px; font-weight: 700; margin: 40px 0 20px; color: var(--dark);">System Features</h2>
+                <div class="table-wrapper">
+                    <div class="table-header">
+                        <h3>Key Capabilities</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Product Management</strong></td>
+                                <td>Add, update, delete products with full tracking</td>
+                                <td><span style="color: var(--secondary); font-weight: 600;">✓ Active</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Stock Tracking</strong></td>
+                                <td>Automatic quantity updates and low stock alerts</td>
+                                <td><span style="color: var(--secondary); font-weight: 600;">✓ Active</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sales Recording</strong></td>
+                                <td>Record and track all sales transactions</td>
+                                <td><span style="color: var(--secondary); font-weight: 600;">✓ Active</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>User Authentication</strong></td>
+                                <td>Secure login with role-based access</td>
+                                <td><span style="color: var(--secondary); font-weight: 600;">✓ Active</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Reporting & Analytics</strong></td>
+                                <td>Generate detailed inventory and sales reports</td>
+                                <td><span style="color: var(--secondary); font-weight: 600;">✓ Active</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

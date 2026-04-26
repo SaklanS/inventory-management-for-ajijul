@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - Inventory Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1>📂 Categories</h1>
+        <div class="user-info">
+            <p id="userDisplay">Welcome!</p>
+            <a href="dashboard.html" class="btn">← Back</a>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-content">
+            <button class="btn btn-success" onclick="showAddForm()">+ Add Category</button>
+            
+            <!-- Add Category Form -->
+            <div id="addForm" style="display: none; margin: 20px 0;">
+                <div class="form-container">
+                    <h2>Add Category</h2>
+                    <form id="categoryForm">
+                        <div class="form-group">
+                            <label>Category Name:</label>
+                            <input type="text" id="categoryName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description:</label>
+                            <textarea id="categoryDesc"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save</button>
+                            <button type="button" class="btn btn-danger" onclick="hideAddForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Categories List -->
+            <h2>Category List</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="categoryTableBody">
+                    <tr>
+                        <td>1</td>
+                        <td>Electronics</td>
+                        <td>Electronic products and devices</td>
+                        <td>
+                            <button class="btn btn-primary" onclick="alert('Edit feature coming soon')">Edit</button>
+                            <button class="btn btn-danger" onclick="alert('Delete feature coming soon')">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Clothing</td>
+                        <td>Apparel and fashion items</td>
+                        <td>
+                            <button class="btn btn-primary" onclick="alert('Edit feature coming soon')">Edit</button>
+                            <button class="btn btn-danger" onclick="alert('Delete feature coming soon')">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Food & Beverages</td>
+                        <td>Food and drink products</td>
+                        <td>
+                            <button class="btn btn-primary" onclick="alert('Edit feature coming soon')">Edit</button>
+                            <button class="btn btn-danger" onclick="alert('Delete feature coming soon')">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        if (!sessionStorage.getItem('username')) {
+            window.location.href = 'index.html';
+        }
+        
+        document.getElementById('userDisplay').textContent = 'Welcome, ' + sessionStorage.getItem('username') + '!';
+        
+        function showAddForm() {
+            document.getElementById('addForm').style.display = 'block';
+        }
+        
+        function hideAddForm() {
+            document.getElementById('addForm').style.display = 'none';
+            document.getElementById('categoryForm').reset();
+        }
+        
+        document.getElementById('categoryForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Category added successfully!');
+            hideAddForm();
+        });
+    </script>
+</body>
+</html>

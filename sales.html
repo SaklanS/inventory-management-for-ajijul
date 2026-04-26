@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales - Inventory Management System</title>
+    <link rel="stylesheet" href="css/modern.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <span>📦</span>
+                    <div>IMS</div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><span>🏠</span> <span>Dashboard</span></a></li>
+                <li><a href="products.html"><span>📦</span> <span>Products</span></a></li>
+                <li><a href="categories.html"><span>📂</span> <span>Categories</span></a></li>
+                <li><a href="sales.html" class="active"><span>💰</span> <span>Sales</span></a></li>
+                <li><a href="reports.html"><span>📊</span> <span>Reports</span></a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="userInitial">A</div>
+                    <div class="user-info">
+                        <h4 id="usernameSidebar">Admin</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <button class="btn-logout-sidebar" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <div class="topbar-title">
+                    <h2>Sales Management</h2>
+                    <p>Record and track all sales transactions</p>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn btn-primary" onclick="openSaleModal()">+ Record Sale</button>
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- Sale Form Modal -->
+                <div class="modal" id="saleModal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>Record New Sale</h2>
+                            <button class="modal-close" onclick="closeSaleModal()">✕</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="saleForm">
+                                <div class="form-group">
+                                    <label for="productId">Product *</label>
+                                    <select id="productId" required>
+                                        <option value="">-- Select Product --</option>
+                                        <option value="1">Product 1</option>
+                                        <option value="2">Product 2</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="saleQty">Quantity *</label>
+                                    <input type="number" id="saleQty" min="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="unitPrice">Unit Price *</label>
+                                    <input type="number" id="unitPrice" step="0.01" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="totalPrice">Total Price</label>
+                                    <input type="number" id="totalPrice" step="0.01" min="0" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="saleNotes">Notes</label>
+                                    <textarea id="saleNotes"></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Record Sale</button>
+                                    <button type="button" class="btn btn-secondary" onclick="closeSaleModal()">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Table -->
+                <div class="table-wrapper">
+                    <div class="table-header">
+                        <h3>Sales Records</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total Price</th>
+                                <th>Recorded By</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="saleTableBody">
+                            <tr>
+                                <td colspan="7" class="text-center" style="padding: 40px;">
+                                    <p style="color: var(--gray);">No sales recorded yet. Click "Record Sale" to begin.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function openSaleModal() {
+            document.getElementById('saleModal').classList.add('active');
+            document.getElementById('saleForm').reset();
+        }
+
+        function closeSaleModal() {
+            document.getElementById('saleModal').classList.remove('active');
+        }
+
+        // Calculate total price
+        document.getElementById('saleQty').addEventListener('change', calculateTotal);
+        document.getElementById('unitPrice').addEventListener('change', calculateTotal);
+
+        function calculateTotal() {
+            const qty = parseFloat(document.getElementById('saleQty').value) || 0;
+            const price = parseFloat(document.getElementById('unitPrice').value) || 0;
+            const total = (qty * price).toFixed(2);
+            document.getElementById('totalPrice').value = total;
+        }
+
+        document.getElementById('saleForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const sale = {
+                product_id: parseInt(document.getElementById('productId').value),
+                quantity: parseInt(document.getElementById('saleQty').value),
+                unit_price: parseFloat(document.getElementById('unitPrice').value),
+                total_price: parseFloat(document.getElementById('totalPrice').value),
+                notes: document.getElementById('saleNotes').value || null
+            };
+
+            try {
+                showLoading(true);
+                const response = await API.sales.create(sale);
+                
+                if (response.status === 'success') {
+                    showNotification('Sale recorded successfully!', 'success');
+                    closeSaleModal();
+                    loadSales(currentPage);
+                    loadProducts(); // Refresh product list
+                } else {
+                    showNotification(response.message || 'Error recording sale', 'error');
+                }
+            } catch (error) {
+                showNotification('Failed to record sale: ' + error.message, 'error');
+            } finally {
+                showLoading(false);
+            }
+        });
+
+        async function deleteSale(id) {
+            if (!confirm('Delete this sale record?')) return;
+            
+            try {
+                showLoading(true);
+                const response = await API.sales.delete(id);
+                
+                if (response.status === 'success') {
+                    showNotification('Sale deleted!', 'success');
+                    loadSales(currentPage);
+                    loadProducts();
+                } else {
+                    showNotification(response.message || 'Error', 'error');
+                }
+            } catch (error) {
+                showNotification('Failed: ' + error.message, 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        document.getElementById('saleModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSaleModal();
+            }
+        });
+    </script>
+</body>
+</html>

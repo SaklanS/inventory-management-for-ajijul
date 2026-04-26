@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales - Inventory Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1>💰 Sales</h1>
+        <div class="user-info">
+            <p id="userDisplay">Welcome!</p>
+            <a href="dashboard.html" class="btn">← Back</a>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-content">
+            <button class="btn btn-success" onclick="showAddForm()">+ Record Sale</button>
+            
+            <!-- Record Sale Form -->
+            <div id="addForm" style="display: none; margin: 20px 0;">
+                <div class="form-container">
+                    <h2>Record Sale</h2>
+                    <form id="saleForm">
+                        <div class="form-group">
+                            <label>Product:</label>
+                            <select id="productId" required>
+                                <option value="">-- Select Product --</option>
+                                <option value="1">Product 1</option>
+                                <option value="2">Product 2</option>
+                                <option value="3">Product 3</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity:</label>
+                            <input type="number" id="saleQty" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Unit Price:</label>
+                            <input type="number" id="unitPrice" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Notes:</label>
+                            <textarea id="saleNotes"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Sale</button>
+                            <button type="button" class="btn btn-danger" onclick="hideAddForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Sales Table -->
+            <h2>Sales Records</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Total</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="salesTableBody">
+                    <tr>
+                        <td colspan="7" style="text-align: center; color: #999;">Click "Record Sale" to add sales</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        if (!sessionStorage.getItem('username')) {
+            window.location.href = 'index.html';
+        }
+        
+        document.getElementById('userDisplay').textContent = 'Welcome, ' + sessionStorage.getItem('username') + '!';
+        
+        function showAddForm() {
+            document.getElementById('addForm').style.display = 'block';
+        }
+        
+        function hideAddForm() {
+            document.getElementById('addForm').style.display = 'none';
+            document.getElementById('saleForm').reset();
+        }
+        
+        document.getElementById('saleForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Sale recorded successfully!');
+            hideAddForm();
+        });
+    </script>
+</body>
+</html>

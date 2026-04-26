@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Inventory Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1>📦 Products</h1>
+        <div class="user-info">
+            <p id="userDisplay">Welcome!</p>
+            <a href="dashboard.html" class="btn">← Back</a>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-content">
+            <button class="btn btn-success" onclick="showAddForm()">+ Add Product</button>
+            
+            <!-- Add/Edit Product Form (Hidden by default) -->
+            <div id="addForm" style="display: none; margin: 20px 0;">
+                <div class="form-container">
+                    <h2>Add Product</h2>
+                    <form id="productForm">
+                        <div class="form-group">
+                            <label>Product Name:</label>
+                            <input type="text" id="productName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category:</label>
+                            <select id="categoryId">
+                                <option value="1">Electronics</option>
+                                <option value="2">Clothing</option>
+                                <option value="3">Food & Beverages</option>
+                                <option value="4">Health & Beauty</option>
+                                <option value="5">Home & Garden</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Price:</label>
+                            <input type="number" id="price" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity:</label>
+                            <input type="number" id="quantity" required>
+                        </div>
+                        <div class="form-group">
+                            <label>SKU:</label>
+                            <input type="text" id="sku">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save</button>
+                            <button type="button" class="btn btn-danger" onclick="hideAddForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Products Table -->
+            <h2>Product List</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>SKU</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody">
+                    <tr>
+                        <td colspan="7" style="text-align: center; color: #999;">Click "Add Product" to create items</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Check if user is logged in
+        if (!sessionStorage.getItem('username')) {
+            window.location.href = 'index.html';
+        }
+        
+        document.getElementById('userDisplay').textContent = 'Welcome, ' + sessionStorage.getItem('username') + '!';
+        
+        // Show/Hide form
+        function showAddForm() {
+            document.getElementById('addForm').style.display = 'block';
+        }
+        
+        function hideAddForm() {
+            document.getElementById('addForm').style.display = 'none';
+            document.getElementById('productForm').reset();
+        }
+        
+        // Handle form submission
+        document.getElementById('productForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Product saved successfully!');
+            hideAddForm();
+            // In real app, send data to backend
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Inventory Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1>📦 IMS Dashboard</h1>
+        <div class="user-info">
+            <p id="userDisplay">Welcome!</p>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-content">
+            <h2>Dashboard</h2>
+            
+            <!-- Stats Cards -->
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Products</h3>
+                    <div class="number" id="totalProducts">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Low Stock Items</h3>
+                    <div class="number" id="lowStockItems">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Sales Today</h3>
+                    <div class="number" id="totalSales">$0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Categories</h3>
+                    <div class="number" id="totalCategories">0</div>
+                </div>
+            </div>
+
+            <!-- Menu -->
+            <h2>Menu</h2>
+            <div class="menu">
+                <a href="products.html" class="menu-item">
+                    <div class="icon">📦</div>
+                    <h3>Products</h3>
+                    <p>Manage products</p>
+                </a>
+                <a href="categories.html" class="menu-item">
+                    <div class="icon">📂</div>
+                    <h3>Categories</h3>
+                    <p>Manage categories</p>
+                </a>
+                <a href="sales.html" class="menu-item">
+                    <div class="icon">💰</div>
+                    <h3>Sales</h3>
+                    <p>Record sales</p>
+                </a>
+                <a href="reports.html" class="menu-item">
+                    <div class="icon">📊</div>
+                    <h3>Reports</h3>
+                    <p>View reports</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Check if user is logged in
+        if (!sessionStorage.getItem('username')) {
+            window.location.href = 'index.html';
+        }
+        
+        // Display username
+        document.getElementById('userDisplay').textContent = 'Welcome, ' + sessionStorage.getItem('username') + '!';
+    </script>
+</body>
+</html>

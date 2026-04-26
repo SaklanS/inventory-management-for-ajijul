@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - Inventory Management System</title>
+    <link rel="stylesheet" href="css/modern.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <span>📦</span>
+                    <div>IMS</div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><span>🏠</span> <span>Dashboard</span></a></li>
+                <li><a href="products.html"><span>📦</span> <span>Products</span></a></li>
+                <li><a href="categories.html" class="active"><span>📂</span> <span>Categories</span></a></li>
+                <li><a href="sales.html"><span>💰</span> <span>Sales</span></a></li>
+                <li><a href="reports.html"><span>📊</span> <span>Reports</span></a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="userInitial">A</div>
+                    <div class="user-info">
+                        <h4 id="usernameSidebar">Admin</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+                <button class="btn-logout-sidebar" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <div class="topbar-title">
+                    <h2>Category Management</h2>
+                    <p>Organize products into categories</p>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn btn-primary" onclick="openCategoryModal()">+ Add Category</button>
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- Category Form Modal -->
+                <div class="modal" id="categoryModal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>Add Category</h2>
+                            <button class="modal-close" onclick="closeCategoryModal()">✕</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="categoryForm">
+                                <div class="form-group">
+                                    <label for="categoryName">Category Name *</label>
+                                    <input type="text" id="categoryName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="categoryDesc">Description</label>
+                                    <textarea id="categoryDesc"></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Save Category</button>
+                                    <button type="button" class="btn btn-secondary" onclick="closeCategoryModal()">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categories Table -->
+                <div class="table-wrapper">
+                    <div class="table-header">
+                        <h3>Product Categories</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category Name</th>
+                                <th>Description</th>
+                                <th>Products</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoryTableBody">
+                            <tr>
+                                <td colspan="5" class="text-center" style="padding: 40px;"><p style="color: var(--gray);">Loading categories...</p></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        function openCategoryModal() {
+            document.getElementById('categoryModal').classList.add('active');
+            document.getElementById('categoryForm').reset();
+        }
+
+        function closeCategoryModal() {
+            document.getElementById('categoryModal').classList.remove('active');
+        }
+
+        document.getElementById('categoryForm')?.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const category = {
+                category_name: document.getElementById('categoryName').value,
+                description: document.getElementById('categoryDesc').value || null
+            };
+
+            try {
+                showLoading(true);
+                const response = await API.categories.create(category);
+                
+                if (response.status === 'success') {
+                    showNotification('Category saved successfully!', 'success');
+                    closeCategoryModal();
+                    loadCategories();
+                } else {
+                    showNotification(response.message || 'Error saving category', 'error');
+                }
+            } catch (error) {
+                showNotification('Failed to save category: ' + error.message, 'error');
+            } finally {
+                showLoading(false);
+            }
+        });
+
+        async function deleteCategory(id) {
+            if (!confirm('Are you sure?')) return;
+            
+            try {
+                showLoading(true);
+                const response = await API.categories.delete(id);
+                
+                if (response.status === 'success') {
+                    showNotification('Category deleted!', 'success');
+                    loadCategories();
+                } else {
+                    showNotification(response.message || 'Error deleting', 'error');
+                }
+            } catch (error) {
+                showNotification('Failed: ' + error.message, 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function editCategory(id) {
+            alert('Edit feature coming soon');
+        }
+
+        document.getElementById('categoryModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCategoryModal();
+            }
+        });
+    </script>
+</body>
+</html>

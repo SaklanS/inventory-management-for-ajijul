@@ -1,0 +1,28 @@
+# Environment variables
+.env
+config.php
+
+# IDE and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Dependencies (if using Node.js in future)
+node_modules/
+package-lock.json
+
+# Database backups
+*.sql.bak
+*.sql.backup
+
+# Temporary files
+tmp/
+temp/
+cache/
